@@ -1,0 +1,42 @@
+== listopener @ 43403b99
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+all 1 rows are within 2h
+exit 0
+== listopener @ e7fb989d
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+all 1 rows are within 2h
+exit 0
+== listopener @ HEAD
+error: report 'listopener.md' has a code fence opened at line 7 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+exit 2
+== listcloser @ 43403b99
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+exit 1
+== listcloser @ e7fb989d
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+all 1 rows are within 2h
+exit 0
+== listcloser @ HEAD
+error: report 'listcloser.md' has a code fence opened at line 6 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+exit 2
+== indented @ 43403b99
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+all 1 rows are within 2h
+exit 0
+== indented @ e7fb989d
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+exit 1
+== indented @ HEAD
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
+line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+exit 1

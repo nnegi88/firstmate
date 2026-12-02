@@ -1,0 +1,32 @@
+naveennegi@Admins-MacBook-Pro-2 01M8TEP2TS2WR3TDEHBT89R1NJ % env -u NO_MISTAKES_GATE -u FM_GA
+TE_REFUSE_BYPASS -u FM_ROOT_OVERRIDE -u FM_STATE_OVERRIDE -u FM_DATA_OVERRIDE -u FM_CONFIG_OV
+ERRIDE -u FM_PROJECTS_OVERRIDE FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-l
+ab.UmvUsl claude --strict-mcp-config --permission-mode default --allowedTools Read 'Bash(bin/
+fm-ask-freshness.sh:*)' 'Bash(./bin/fm-ask-freshness.sh:*)'
+
+─────────────────────────────────────────────────────────────────────────────────────────────
+ Accessing workspace:
+
+ /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8TEP2TS2WR3TDEHBT89R1NJ
+
+ Quick safety check: Is this a project you created or one you trust? (Like your own code, a
+ well-known open source project, or work from your team). If not, take a moment to review
+ what's in this folder first.
+
+ Claude Code'll be able to read, edit, and execute files here.
+
+ ⚠ This folder configures hooks that can run commands without asking, declared in
+ .claude/settings.json
+
+ Trusting this folder loads .claude/settings.json (runs commands).
+ Security guide
+
+ This folder is part of the repository at:
+ /Users/naveennegi/.no-mistakes/repos/990b2a3f7c87.git
+ Saying yes trusts that whole repository, including anything added there later, and its
+ settings can run commands.
+
+ ❯ No, exit
+   Yes, I trust this folder and its repository
+
+ Enter to confirm · Esc to cancel

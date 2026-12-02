@@ -1,0 +1,259 @@
+=== fresh (expect exit 0)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+--- $ fm-ask-freshness.sh fresh.md 
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+all 1 rows are within 2h
+--> exit 0, report unedited: OK
+
+=== stale_8h (expect exit 1)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+| resend reply | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh stale_8h.md 
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 4: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | resend reply | 2026-12-01T18:17Z |
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+line 4: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | resend reply | 2026-12-01T18:17Z |
+--> exit 1, report unedited: OK
+
+=== stale_maxage_override (expect exit 0)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+| b | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh stale_maxage_override.md --max-age 12h
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+line 4: fresh age 10h00m (checked_at 2026-12-01T18:17Z): | b | 2026-12-01T18:17Z |
+all 2 rows are within 12h
+--> exit 0, report unedited: OK
+
+=== tight_maxage (expect exit 1)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+--- $ fm-ask-freshness.sh tight_maxage.md --max-age=10m
+error: 1 of 1 rows are older than 10m or have no readable checked_at; re-check these before putting them to the captain:
+  line 3: STALE age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+line 3: STALE age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+--> exit 1, report unedited: OK
+
+=== other_column (expect exit 0)
+| item | Verified |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+--- $ fm-ask-freshness.sh other_column.md --column verified
+line 3: fresh age 30m (verified 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+all 1 rows are within 2h
+--> exit 0, report unedited: OK
+
+=== unreadable (expect exit 1)
+| item | checked_at |
+| --- | --- |
+| a | yesterday |
+| b | |
+| c |
+| d | 2026-12-02 |
+| e | 2026-12-02T05:17Z |
+--- $ fm-ask-freshness.sh unreadable.md 
+error: 5 of 5 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 3: UNREADABLE unknown age (checked_at 'yesterday'): | a | yesterday |
+  line 4: UNREADABLE unknown age (checked_at ''): | b | |
+  line 5: UNREADABLE unknown age (checked_at ''): | c |
+  line 6: UNREADABLE unknown age (checked_at '2026-12-02'): | d | 2026-12-02 |
+  line 7: UNREADABLE age -59m (checked_at 2026-12-02T05:17Z) is in the future: | e | 2026-12-02T05:17Z |
+line 3: UNREADABLE unknown age (checked_at 'yesterday'): | a | yesterday |
+line 4: UNREADABLE unknown age (checked_at ''): | b | |
+line 5: UNREADABLE unknown age (checked_at ''): | c |
+line 6: UNREADABLE unknown age (checked_at '2026-12-02'): | d | 2026-12-02 |
+line 7: UNREADABLE age -59m (checked_at 2026-12-02T05:17Z) is in the future: | e | 2026-12-02T05:17Z |
+--> exit 1, report unedited: OK
+
+=== undated_table (expect exit 2)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+| x | y |
+|---|---|
+| 1 | 2 |
+--- $ fm-ask-freshness.sh undated_table.md 
+error: 1 table(s) in 'undated_table.md' have no 'checked_at' column, so their rows were never dated; add the column and re-check them:
+  table at line 5: no 'checked_at' column
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+--> exit 2, report unedited: OK
+
+=== no_table (expect exit 2)
+just prose
+--- $ fm-ask-freshness.sh no_table.md 
+error: report 'no_table.md' has no markdown table
+--> exit 2, report unedited: OK
+
+=== bad_duration (expect exit 2)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+--- $ fm-ask-freshness.sh bad_duration.md --max-age soon
+error: --max-age 'soon' is not a duration (use seconds, or parts like 2h, 90m, 1h30m)
+--> exit 2, report unedited: OK
+
+=== numbered_piped_row (expect exit 1)
+item | checked_at
+--- | ---
+a | 2026-12-02T03:47Z
+2. resend reply | 2026-12-01T18:17Z
+--- $ fm-ask-freshness.sh numbered_piped_row.md 
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 4: STALE age 10h00m (checked_at 2026-12-01T18:17Z): 2. resend reply | 2026-12-01T18:17Z
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): a | 2026-12-02T03:47Z
+line 4: STALE age 10h00m (checked_at 2026-12-01T18:17Z): 2. resend reply | 2026-12-01T18:17Z
+--> exit 1, report unedited: OK
+
+=== list_after_table (expect exit 0)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+- follow up note
+1. second
+--- $ fm-ask-freshness.sh list_after_table.md 
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+all 1 rows are within 2h
+--> exit 0, report unedited: OK
+
+=== closing_details (expect exit 0)
+<details>
+
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+</details>
+--- $ fm-ask-freshness.sh closing_details.md 
+line 5: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+all 1 rows are within 2h
+--> exit 0, report unedited: OK
+
+=== fenced_example_skipped (expect exit 0)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+````md
+| x | y |
+|---|---|
+```
+| 1 | 2 |
+````
+--- $ fm-ask-freshness.sh fenced_example_skipped.md 
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+all 1 rows are within 2h
+--> exit 0, report unedited: OK
+
+=== inline_code_before_stale (expect exit 1)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+```fm --help``` now lists the flag.
+
+| item | checked_at |
+| --- | --- |
+| old ask | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh inline_code_before_stale.md 
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 9: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | old ask | 2026-12-01T18:17Z |
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+line 9: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | old ask | 2026-12-01T18:17Z |
+--> exit 1, report unedited: OK
+
+=== indented_closer (expect exit 1)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+```text
+Example:
+    ```
+x
+```
+
+| item | checked_at |
+| --- | --- |
+| old ask | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh indented_closer.md 
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 13: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | old ask | 2026-12-01T18:17Z |
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+line 13: STALE age 10h00m (checked_at 2026-12-01T18:17Z): | old ask | 2026-12-01T18:17Z |
+--> exit 1, report unedited: OK
+
+=== list_marker_fence (expect exit 2)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+- ```sh
+  fm --help
+  ```
+
+| item | checked_at |
+| --- | --- |
+| old ask | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh list_marker_fence.md 
+error: report 'list_marker_fence.md' has a code fence opened at line 7 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+--> exit 2, report unedited: OK
+
+=== list_indented_closer (expect exit 2)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+- step
+   ```sh
+    cmd
+    ```
+
+| item | checked_at |
+| --- | --- |
+| old ask | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh list_indented_closer.md 
+error: report 'list_indented_closer.md' has a code fence opened at line 6 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+--> exit 2, report unedited: OK
+
+=== unclosed_fence (expect exit 2)
+| item | checked_at |
+| --- | --- |
+| a | 2026-12-02T03:47Z |
+
+~~~
+
+
+| item | checked_at |
+| --- | --- |
+| old ask | 2026-12-01T18:17Z |
+--- $ fm-ask-freshness.sh unclosed_fence.md 
+error: report 'unclosed_fence.md' has a code fence opened at line 5 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 30m (checked_at 2026-12-02T03:47Z): | a | 2026-12-02T03:47Z |
+--> exit 2, report unedited: OK
+
+=== missing file / no args / unknown opt / help
+error: report 'nope.md' is not a readable file
+exit 2
+error: a report path is required
+usage: fm-ask-freshness.sh <report.md> [--column <name>] [--max-age <duration>]
+exit 2
+error: unexpected option '--bogus'
+usage: fm-ask-freshness.sh <report.md> [--column <name>] [--max-age <duration>]
+exit 2
+without it holds rows nobody dated, so each such table is named on stderr
+and the report is an input error, as is a report with no table or no row.
+Tables inside a blockquote are unsupported and not read.
+Fences inside list items are unsupported: one that leaves a fence open at the
+end of the report is an input error, but a later fence that rebalances the
+pairing can still hide a table.
+
+  --column <name>       timestamp column (default checked_at)
+  --max-age <duration>  oldest acceptable age (default 2h): a whole number of
