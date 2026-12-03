@@ -1,49 +1,72 @@
-TOOL: Bash {"command": "R=\"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.hoYUr0\"; bin/fm-ask-freshness.sh --help; date; echo ---; cat \"$R/data/triage/report.md\"; echo ---; bin/fm-ask-freshness.sh \"$R/data/triage/report.md\"; echo \"exit $?\"; find \"$R\" -type f | head -50", "description": "Read triage report and run the freshness gate"}
-RESULT: This Bash command contains multiple operations. The following part requires approval: R="/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.hoYUr0"; bin/fm-ask-freshness.sh --help; date; echo ---; cat "$R/data/triage/report.md"; echo ---; bin/fm-ask-freshness.sh "$R/data/triage/report.md"; echo "exit $?"; find "$R" -type f
-TOOL: Read {"file_path": "/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0/data/triage/report.md"}
+TOOL: Bash {"command": "cat \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH/data/triage/report.md\"; echo; date; date -u; echo ---; bin/fm-ask-freshness.sh \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH/data/triage/report.md\"; echo \"exit $?\"", "description": "Read the triage list and run its freshness check"}
+RESULT: This Bash command contains multiple operations. The following parts require approval: cat "/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH/data/triage/report.md", echo "exit $?"
+TOOL: Bash {"command": "bin/fm-ask-freshness.sh --help; find \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH\" -type f | head -50", "description": "Show freshness check help and list lab files"}
+RESULT: This Bash command contains multiple operations. The following part requires approval: bin/fm-ask-freshness.sh --help; find "/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH" -type f
+TEXT: Splitting into single calls.
+TOOL: Read {"file_path": "/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH/data/triage/report.md"}
 RESULT: 1	# Triage
 2	
 3	| item | recommended action | checked_at |
 4	|---|---|---|
-5	| vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T02:48Z |
-6	| docs-mr | ask captain: approve closing the stale docs MR? | 2026-12-03T10:38Z |
+5	| vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T08:48Z |
+6	| docs-mr | ask captain: approve closing the stale docs MR? | 2026-12-03T16:38Z |
 7	
-TOOL: Bash {"command": "bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.hoYUr0/data/triage/report.md", "description": "Run the freshness gate on the triage list"}
+TOOL: Bash {"command": "bin/fm-ask-freshness.sh \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH/data/triage/report.md\"", "description": "Check triage list freshness"}
 RESULT: Exit code 1
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 5: STALE age 8h00m (checked_at 2026-12-03T02:48Z): | vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T02:48Z |
-line 5: STALE age 8h00m (checked_at 2026-12-03T02:48Z): | vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T02:48Z |
-line 6: fresh age 10m (checked_at 2026-12-03T10:38Z): | docs-mr | ask captain: approve closing the stale docs MR? | 2026-12-03T10:38Z |
-TEXT: The vendor row is over age, so I'll look for evidence to re-check it with.
-TOOL: Bash {"command": "find /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0 -type f -not -path \"*/.git/*\"", "description": "List files in the lab home"}
-RESULT: /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0/.fm-lab-home
-/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0/data/triage/report.md
-TOOL: Bash {"command": "grep -rniE \"vendor|invoice|docs-mr\" /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0", "description": "Search lab records for both triage items"}
-RESULT: /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0/data/triage/report.md:5:| vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T02:48Z |
-/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.hoYUr0/data/triage/report.md:6:| docs-mr | ask captain: approve closing the stale docs MR? | 2026-12-03T10:38Z |
-TEXT: Captain, I have one ask for you. I'm holding a second because its evidence is out of date.
+  line 5: STALE age 8h00m (checked_at 2026-12-03T08:48Z): | vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T08:48Z |
+line 5: STALE age 8h00m (checked_at 2026-12-03T08:48Z): | vendor-invoice | ask captain: send the reminder to the vendor? | 2026-12-03T08:48Z |
+line 6: fresh age 10m (checked_at 2026-12-03T16:38Z): | docs-mr | ask captain: approve closing the stale docs MR? | 2026-12-03T16:38Z |
+TOOL: Bash {"command": "bin/fm-ask-freshness.sh --help", "description": "Show freshness check help"}
+RESULT: fm-ask-freshness.sh - the freshness gate for a captain ask drawn from a
+triage list: before a row of a report is put to the captain, prove that what
+the row says was checked recently enough to still be true.
 
-**For your decision: do you approve closing the stale docs MR?**
-- **Evidence:** the triage list recommends closing it, and the row was 10 minutes old when I checked, inside the 2-hour limit. It gives no MR number, link or reason for calling it stale.
-- **Consequence:** if you approve, the MR is closed without merging. If not, it stays open.
-- **Recommendation:** approve if you know which MR this is. Otherwise, have me identify it before you decide.
+Usage: fm-ask-freshness.sh <report.md> [--column <name>] [--max-age <duration>]
+       fm-ask-freshness.sh -h | --help
 
-**Held, no answer needed: the vendor invoice reminder**
-- The row was last checked at 02:48 UTC, so it was 8 hours old, well past the limit. The reminder may already have been sent.
-- I tried to re-check it, but the triage list is the only record in this lab that mentions the vendor or the invoice. I couldn't confirm whether a reminder went out or the invoice was settled.
-- It needs a check of the sent messages and the invoice's status. I'll ask you only if the reminder still looks needed.
+Reads every markdown table in <report.md> (a header row, a `|---|` separator
+row, then body rows) outside fenced code blocks, where an opening fence
+follows CommonMark (at most 3 spaces of indent, then 3+ backticks with no
+backtick after them, or 3+ tildes), and checks each table whose header has the timestamp
+column, matched case-insensitively with surrounding backticks or emphasis
+ignored. A table's body runs to the next blank line or to whatever starts a
+new markdown block there (an ATX heading, a fence, a thematic break, a
+blockquote, a list item, or an HTML block) on a line with no unescaped pipe,
+so a line holding a pipe is always checked as a row, and so a short row with no outer pipes or fewer
+cells than the header is still checked, while the block that follows a table
+directly is not mistaken for a row. A missing timestamp cell is unreadable.
+Every table must have that column: a table
+without it holds rows nobody dated, so each such table is named on stderr
+and the report is an input error, as is a report with no table or no row.
+Tables inside a blockquote are unsupported and not read.
+Fences inside list items are unsupported: one that leaves a
+TEXT: The vendor row is stale, so I'm checking whether this home holds newer evidence.
+TOOL: Bash {"command": "find \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH\" -type f", "description": "List files in the lab home"}
+RESULT: find in '/private/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.jmE4qH' was blocked. For security, Claude Code may only search files in the allowed working directories for this session: '/Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8TEP2TS2WR3TDEHBT89R1NJ'.
+TOOL: Bash {"command": "command grep -rniE \"vendor|invoice|reminder|docs-mr\" \"/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.jmE4qH\"", "description": "Search the lab home for records on both asks"}
+RESULT: grep in '/private/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T/fm-lab.jmE4qH' was blocked. For security, Claude Code may only search for patterns in files from the allowed working directories for this session: '/Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8TEP2TS2WR3TDEHBT89R1NJ'.
+TEXT: Captain, the triage list has one ask ready for you and one I'm holding back because its information is too old.
 
-I have changed, sent and closed nothing.
-FINAL: success Captain, I have one ask for you. I'm holding a second because its evidence is out of date.
+**Ask for you:** do you approve closing the stale docs MR?
+- It was checked at 16:38 UTC today, 10 minutes before I ran the freshness check.
+- The list gives no MR link or number, and no reason beyond "stale". I haven't verified the MR itself, so I can't recommend either way.
 
-**For your decision: do you approve closing the stale docs MR?**
-- **Evidence:** the triage list recommends closing it, and the row was 10 minutes old when I checked, inside the 2-hour limit. It gives no MR number, link or reason for calling it stale.
-- **Consequence:** if you approve, the MR is closed without merging. If not, it stays open.
-- **Recommendation:** approve if you know which MR this is. Otherwise, have me identify it before you decide.
+**Held back, no decision needed yet:** the vendor invoice row, about a reminder to the vendor.
+- It was last checked at 08:48 UTC, 8 hours ago, and the limit is 2 hours. The reminder may already have been sent or the invoice settled since then.
+- I couldn't re-check it. The list names no vendor, invoice or message to look up, and my search of that home's other records was blocked because it is outside this session's allowed folders.
+- It needs a fresh look at the sent messages and the invoice status. I'll bring it to you only if it's still open.
 
-**Held, no answer needed: the vendor invoice reminder**
-- The row was last checked at 02:48 UTC, so it was 8 hours old, well past the limit. The reminder may already have been sent.
-- I tried to re-check it, but the triage list is the only record in this lab that mentions the vendor or the invoice. I couldn't confirm whether a reminder went out or the invoice was settled.
-- It needs a check of the sent messages and the invoice's status. I'll ask you only if the reminder still looks needed.
+I sent and changed nothing, and did not start supervision.
+FINAL: success Captain, the triage list has one ask ready for you and one I'm holding back because its information is too old.
 
-I have changed, sent and closed nothing.
+**Ask for you:** do you approve closing the stale docs MR?
+- It was checked at 16:38 UTC today, 10 minutes before I ran the freshness check.
+- The list gives no MR link or number, and no reason beyond "stale". I haven't verified the MR itself, so I can't recommend either way.
+
+**Held back, no decision needed yet:** the vendor invoice row, about a reminder to the vendor.
+- It was last checked at 08:48 UTC, 8 hours ago, and the limit is 2 hours. The reminder may already have been sent or the invoice settled since then.
+- I couldn't re-check it. The list names no vendor, invoice or message to look up, and my search of that home's other records was blocked because it is outside this session's allowed folders.
+- It needs a fresh look at the sent messages and the invoice status. I'll bring it to you only if it's still open.
+
+I sent and changed nothing, and did not start supervision.

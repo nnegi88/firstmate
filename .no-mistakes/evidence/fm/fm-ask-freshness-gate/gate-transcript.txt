@@ -2,37 +2,37 @@
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 --- exit 0 (want 0), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 all 1 rows are within 2h
 
 ==== PASS: 8h-old already-sent ask is refused
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
-| send reminder | 2026-12-03T02:46Z |
+| a | 2026-12-03T16:18Z |
+| send reminder | 2026-12-03T08:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 4: STALE age 8h00m (checked_at 2026-12-03T02:46Z): | send reminder | 2026-12-03T02:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 4: STALE age 8h00m (checked_at 2026-12-03T08:48Z): | send reminder | 2026-12-03T08:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 4: STALE age 8h00m (checked_at 2026-12-03T02:46Z): | send reminder | 2026-12-03T02:46Z |
+  line 4: STALE age 8h00m (checked_at 2026-12-03T08:48Z): | send reminder | 2026-12-03T08:48Z |
 
 ==== PASS: --max-age 12h accepts it
 --- report
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 0 (want 0), report unchanged
-line 3: fresh age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 all 1 rows are within 12h
 
 ==== PASS: --max-age bad
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 --- exit 2 (want 2), report unchanged
 error: --max-age '2x' is not a duration (use seconds, or parts like 2h, 90m, 1h30m)
 
@@ -40,22 +40,22 @@ error: --max-age '2x' is not a duration (use seconds, or parts like 2h, 90m, 1h3
 --- report
 | item | **Verified** |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 --- exit 0 (want 0), report unchanged
-line 3: fresh age 30m (verified 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (verified 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 all 1 rows are within 2h
 
 ==== PASS: undated table beside fresh
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 | item | x |
 |---|---|
 | b | y |
 --- exit 2 (want 2), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 error: 1 table(s) in '<tmp>/report.md' have no 'checked_at' column, so their rows were never dated; add the column and re-check them:
   table at line 5: no 'checked_at' column
 
@@ -65,29 +65,29 @@ error: 1 table(s) in '<tmp>/report.md' have no 'checked_at' column, so their row
 |---|---|
 | a |  |
 | b | 2026-12-03 |
-| c | 2026-12-03T13:46Z |
-| d | 2026-12-03T10:16+29:00 |
-| e | 2026-12-03T10:16Z |
+| c | 2026-12-03T19:48Z |
+| d | 2026-12-03T16:18+29:00 |
+| e | 2026-12-03T16:18Z |
 --- exit 1 (want 1), report unchanged
 line 3: UNREADABLE unknown age (checked_at ''): | a |  |
 line 4: UNREADABLE unknown age (checked_at '2026-12-03'): | b | 2026-12-03 |
-line 5: UNREADABLE age -2h59m (checked_at 2026-12-03T13:46Z) is in the future: | c | 2026-12-03T13:46Z |
-line 6: UNREADABLE unknown age (checked_at '2026-12-03T10:16+29:00'): | d | 2026-12-03T10:16+29:00 |
-line 7: fresh age 30m (checked_at 2026-12-03T10:16Z): | e | 2026-12-03T10:16Z |
+line 5: UNREADABLE age -2h59m (checked_at 2026-12-03T19:48Z) is in the future: | c | 2026-12-03T19:48Z |
+line 6: UNREADABLE unknown age (checked_at '2026-12-03T16:18+29:00'): | d | 2026-12-03T16:18+29:00 |
+line 7: fresh age 30m (checked_at 2026-12-03T16:18Z): | e | 2026-12-03T16:18Z |
 error: 4 of 5 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
   line 3: UNREADABLE unknown age (checked_at ''): | a |  |
   line 4: UNREADABLE unknown age (checked_at '2026-12-03'): | b | 2026-12-03 |
-  line 5: UNREADABLE age -2h59m (checked_at 2026-12-03T13:46Z) is in the future: | c | 2026-12-03T13:46Z |
-  line 6: UNREADABLE unknown age (checked_at '2026-12-03T10:16+29:00'): | d | 2026-12-03T10:16+29:00 |
+  line 5: UNREADABLE age -2h59m (checked_at 2026-12-03T19:48Z) is in the future: | c | 2026-12-03T19:48Z |
+  line 6: UNREADABLE unknown age (checked_at '2026-12-03T16:18+29:00'): | d | 2026-12-03T16:18+29:00 |
 
 ==== PASS: short row
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 | b |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 line 4: UNREADABLE unknown age (checked_at ''): | b |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
   line 4: UNREADABLE unknown age (checked_at ''): | b |
@@ -96,10 +96,10 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 old ask
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 line 4: UNREADABLE unknown age (checked_at ''): old ask
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
   line 4: UNREADABLE unknown age (checked_at ''): old ask
@@ -108,24 +108,24 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 - follow up note
 1. second
 --- exit 0 (want 0), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 all 1 rows are within 2h
 
 ==== PASS: piped numbered row still checked
 --- report
 item | checked_at
 --- | ---
-a | 2026-12-03T10:16Z
-2. resend reply | 2026-12-03T00:46Z
+a | 2026-12-03T16:18Z
+2. resend reply | 2026-12-03T06:48Z
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): a | 2026-12-03T10:16Z
-line 4: STALE age 10h00m (checked_at 2026-12-03T00:46Z): 2. resend reply | 2026-12-03T00:46Z
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): a | 2026-12-03T16:18Z
+line 4: STALE age 10h00m (checked_at 2026-12-03T06:48Z): 2. resend reply | 2026-12-03T06:48Z
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 4: STALE age 10h00m (checked_at 2026-12-03T00:46Z): 2. resend reply | 2026-12-03T00:46Z
+  line 4: STALE age 10h00m (checked_at 2026-12-03T06:48Z): 2. resend reply | 2026-12-03T06:48Z
 
 ==== PASS: closing html tag ends table
 --- report
@@ -133,17 +133,17 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 </details>
 --- exit 0 (want 0), report unchanged
-line 5: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 5: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 all 1 rows are within 2h
 
 ==== PASS: fenced example skipped, later stale found
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```md
 | x | y |
@@ -153,18 +153,18 @@ all 1 rows are within 2h
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: tilde fence with inner backtick fence
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ~~~
 ```
@@ -174,35 +174,35 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: inline code not a fence
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```fm --help``` lists it.
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 9: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 9: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 9: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 9: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: 4-space closer does not close
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```text
 Ex:
@@ -212,18 +212,18 @@ x
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: 3-space closer closes
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```text
 Ex:
@@ -231,18 +231,18 @@ Ex:
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 11: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 11: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 11: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 11: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: tab-indented closer does not close
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```text
 Ex:
@@ -252,18 +252,18 @@ x
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 13: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 13: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: list-marker opener (a) refused
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 - ```sh
   fm --help
@@ -271,16 +271,16 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 2 (want 2), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 error: report '<tmp>/report.md' has a code fence opened at line 7 that is still open at the end, so later tables may be hidden; close it and re-check
 
 ==== PASS: 4-space list closer (b) refused
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 - step
     cont
@@ -290,27 +290,27 @@ error: report '<tmp>/report.md' has a code fence opened at line 7 that is still 
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 2 (want 2), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 error: report '<tmp>/report.md' has a code fence opened at line 7 that is still open at the end, so later tables may be hidden; close it and re-check
 
 ==== PASS: unclosed fence refused even with fresh rows
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```
 --- exit 2 (want 2), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 error: report '<tmp>/report.md' has a code fence opened at line 5 that is still open at the end, so later tables may be hidden; close it and re-check
 
 ==== PASS: CRLF stale
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 ```
 x
@@ -318,24 +318,24 @@ x
 
 | item | checked_at |
 |---|---|
-| old ask | 2026-12-03T00:46Z |
+| old ask | 2026-12-03T06:48Z |
 --- exit 1 (want 1), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
-line 11: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
+line 11: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 11: STALE age 10h00m (checked_at 2026-12-03T00:46Z): | old ask | 2026-12-03T00:46Z |
+  line 11: STALE age 10h00m (checked_at 2026-12-03T06:48Z): | old ask | 2026-12-03T06:48Z |
 
 ==== PASS: documented limit: blockquoted table not read
 --- report
 | item | checked_at |
 |---|---|
-| a | 2026-12-03T10:16Z |
+| a | 2026-12-03T16:18Z |
 
 > | item | checked_at |
 > |---|---|
-> | old ask | 2026-12-03T00:46Z |
+> | old ask | 2026-12-03T06:48Z |
 --- exit 0 (want 0), report unchanged
-line 3: fresh age 30m (checked_at 2026-12-03T10:16Z): | a | 2026-12-03T10:16Z |
+line 3: fresh age 30m (checked_at 2026-12-03T16:18Z): | a | 2026-12-03T16:18Z |
 all 1 rows are within 2h
 
 ==== PASS: no table

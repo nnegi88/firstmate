@@ -2,7 +2,7 @@
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
 all 1 rows are within 2h
 exit 0
-== listopener @ e7fb989d
+== listopener @ 1104c08a
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
 all 1 rows are within 2h
 exit 0
@@ -16,7 +16,7 @@ error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check th
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
 line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
 exit 1
-== listcloser @ e7fb989d
+== listcloser @ 1104c08a
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
 all 1 rows are within 2h
 exit 0
@@ -28,15 +28,15 @@ exit 2
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
 all 1 rows are within 2h
 exit 0
-== indented @ e7fb989d
+== indented @ 1104c08a
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+  line 13: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 13: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
 exit 1
 == indented @ HEAD
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+  line 13: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
 line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-line 12: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 13: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
 exit 1
