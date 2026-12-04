@@ -1,131 +1,84 @@
-=== fresh ===
-| item | checked_at |
-| --- | --- |
-| reply to ops | 2026-11-13T11:30Z |
-| merge PR | 2026-11-13T11:00Z |
---- run: fm-ask-freshness.sh fresh.md  (NOW=2026-11-13T12:00Z)
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | reply to ops | 2026-11-13T11:30Z |
-line 4: fresh age 1h00m (checked_at 2026-11-13T11:00Z): | merge PR | 2026-11-13T11:00Z |
+=== S1 gate off (home without config/fm-ask-freshness), stale report ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/off /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md
+[exit 0]
+
+=== S2 gate off, report path does not exist ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/off /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/nope.md
+[exit 0]
+
+=== S3 gate off, default home = repo root (no FM_HOME), stale report ===
+ls: /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/config/fm-ask-freshness: No such file or directory
+$ /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md
+[exit 0]
+
+=== S4 gate on via config file, stale report ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/on /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md
+error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
+  line 5: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | ping Bo | 2026-11-13T02:00Z | send follow-up |
+line 4: fresh age 30m (checked_at 2026-11-13T11:30Z): | reply to Ana | 2026-11-13T11:30Z | send now |
+line 5: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | ping Bo | 2026-11-13T02:00Z | send follow-up |
+[exit 1]
+
+report unchanged
+
+=== S5 gate on via config file, fresh report ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/on /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/fresh.md
+line 3: fresh age 1h00m (checked_at 2026-11-13T11:00Z): | a | 2026-11-13T11:00Z |
+line 4: fresh age 15m (checked_at 2026-11-13T11:45Z): | b | 2026-11-13T11:45Z |
 all 2 rows are within 2h
-exit=0
+[exit 0]
 
-=== stale_8h ===
-| item | checked_at |
-| --- | --- |
-| reply to ops | 2026-11-13T11:30Z |
-| resend message | 2026-11-13T04:00Z |
---- run: fm-ask-freshness.sh stale_8h.md  (NOW=2026-11-13T12:00Z)
+=== S6 FM_CONFIG_OVERRIDE: off home + override dir without file ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/off FM_CONFIG_OVERRIDE=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/altcfg /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md
+[exit 0]
+
+=== S6b FM_CONFIG_OVERRIDE dir with the file enables it ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/off FM_CONFIG_OVERRIDE=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/altcfg /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 4: STALE age 8h00m (checked_at 2026-11-13T04:00Z): | resend message | 2026-11-13T04:00Z |
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | reply to ops | 2026-11-13T11:30Z |
-line 4: STALE age 8h00m (checked_at 2026-11-13T04:00Z): | resend message | 2026-11-13T04:00Z |
-exit=1
+  line 5: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | ping Bo | 2026-11-13T02:00Z | send follow-up |
+line 4: fresh age 30m (checked_at 2026-11-13T11:30Z): | reply to Ana | 2026-11-13T11:30Z | send now |
+line 5: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | ping Bo | 2026-11-13T02:00Z | send follow-up |
+[exit 1]
 
-=== max_age_override ===
-| item | checked_at |
-| --- | --- |
-| resend message | 2026-11-13T04:00Z |
---- run: fm-ask-freshness.sh max_age_override.md  (NOW=2026-11-13T12:00Z)
-error: 1 of 1 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 3: STALE age 8h00m (checked_at 2026-11-13T04:00Z): | resend message | 2026-11-13T04:00Z |
-line 3: STALE age 8h00m (checked_at 2026-11-13T04:00Z): | resend message | 2026-11-13T04:00Z |
-exit=1
+=== S7 removed --on flag is refused (gate off home) ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/off /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md --on
+error: unexpected option '--on'
+usage: fm-ask-freshness.sh <report.md> [--column <name>] [--max-age <duration>]
+[exit 2]
 
-=== no_column ===
-| item | status |
-| --- | --- |
-| a | ok |
---- run: fm-ask-freshness.sh no_column.md  (NOW=2026-11-13T12:00Z)
-error: 1 table(s) in '/tmp/fmaf.Gl3bxh/no_column.md' have no 'checked_at' column, so their rows were never dated; add the column and re-check them:
-  table at line 1: no 'checked_at' column
-exit=2
+=== S7b --help shows no --on and states off-by-default ===
+$ fm-ask-freshness.sh --help | grep -c -- --on ; head of help
+0
+fm-ask-freshness.sh - the freshness gate for a captain ask drawn from a
+triage list: before a row of a report is put to the captain, prove that what
+the row says was checked recently enough to still be true.
 
-=== unreadable ===
-| item | checked_at |
-| --- | --- |
-| a | 2026-11-13 |
-| b | |
-| c | 2026-11-13T13:00Z |
---- run: fm-ask-freshness.sh unreadable.md  (NOW=2026-11-13T12:00Z)
-error: 3 of 3 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 3: UNREADABLE unknown age (checked_at '2026-11-13'): | a | 2026-11-13 |
-  line 4: UNREADABLE unknown age (checked_at ''): | b | |
-  line 5: UNREADABLE age -1h00m (checked_at 2026-11-13T13:00Z) is in the future: | c | 2026-11-13T13:00Z |
-line 3: UNREADABLE unknown age (checked_at '2026-11-13'): | a | 2026-11-13 |
-line 4: UNREADABLE unknown age (checked_at ''): | b | |
-line 5: UNREADABLE age -1h00m (checked_at 2026-11-13T13:00Z) is in the future: | c | 2026-11-13T13:00Z |
-exit=1
+Usage: fm-ask-freshness.sh <report.md> [--column <name>] [--max-age <duration>]
+       fm-ask-freshness.sh -h | --help
 
-=== list_after_table ===
-| item | checked_at |
-| --- | --- |
-| a | 2026-11-13T11:30Z |
-- follow up note
-1. second
---- run: fm-ask-freshness.sh list_after_table.md  (NOW=2026-11-13T12:00Z)
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-all 1 rows are within 2h
-exit=0
+The gate is opt-in and off by default: without a config/fm-ask-freshness
+file in the effective home, it prints nothing and exits 0, so an
+unconfigured run behaves exactly as main does.
 
-=== pipeless_list_like_stale_row ===
-item | checked_at
---- | ---
-a | 2026-11-13T11:30Z
-2. resend reply | 2026-11-13T02:00Z
---- run: fm-ask-freshness.sh pipeless_list_like_stale_row.md  (NOW=2026-11-13T12:00Z)
+=== S8 adversarial: inline code between fresh and stale table (gate on) ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/on /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/inline.md
 error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 4: STALE age 10h00m (checked_at 2026-11-13T02:00Z): 2. resend reply | 2026-11-13T02:00Z
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): a | 2026-11-13T11:30Z
-line 4: STALE age 10h00m (checked_at 2026-11-13T02:00Z): 2. resend reply | 2026-11-13T02:00Z
-exit=1
+  line 9: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+line 3: fresh age 1h00m (checked_at 2026-11-13T11:00Z): | a | 2026-11-13T11:00Z |
+line 9: STALE age 10h00m (checked_at 2026-11-13T02:00Z): | b | 2026-11-13T02:00Z |
+[exit 1]
 
-=== fenced_example_then_fresh ===
-| item | checked_at |
-| --- | --- |
-| a | 2026-11-13T11:30Z |
+=== S9 adversarial: list-marker fence left open hides stale table (gate on) ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/on /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/openfence.md
+error: report '/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/openfence.md' has a code fence opened at line 7 that is still open at the end, so later tables may be hidden; close it and re-check
+line 3: fresh age 1h00m (checked_at 2026-11-13T11:00Z): | a | 2026-11-13T11:00Z |
+[exit 2]
 
-````md
-| example | col |
-| --- | --- |
-| x | y |
-```
-````
---- run: fm-ask-freshness.sh fenced_example_then_fresh.md  (NOW=2026-11-13T12:00Z)
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-all 1 rows are within 2h
-exit=0
+=== S10 --max-age / --column on stale report (gate on) ===
+$ FM_HOME=/var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/on /Users/naveennegi/.no-mistakes/worktrees/990b2a3f7c87/01M8ZS3W51FFNEC47G5Z88D0SV/bin/fm-ask-freshness.sh /var/folders/_j/g8yyvnhj7wx1b1b04_lr1ck80000gp/T//fm-lab.0XCaxj/stale.md --max-age 12h
+line 4: fresh age 30m (checked_at 2026-11-13T11:30Z): | reply to Ana | 2026-11-13T11:30Z | send now |
+line 5: fresh age 10h00m (checked_at 2026-11-13T02:00Z): | ping Bo | 2026-11-13T02:00Z | send follow-up |
+all 2 rows are within 12h
+[exit 0]
 
-=== details_closing_tag ===
-<details>
-
-| item | checked_at |
-| --- | --- |
-| a | 2026-11-13T11:30Z |
-</details>
---- run: fm-ask-freshness.sh details_closing_tag.md  (NOW=2026-11-13T12:00Z)
-line 5: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-all 1 rows are within 2h
-exit=0
-
-=== inline_code_then_stale ===
-| item | checked_at |
-| --- | --- |
-| a | 2026-11-13T11:30Z |
-
-```fm --help``` now lists the flag.
-
-| item | checked_at |
-| --- | --- |
-| b | 2026-11-13T01:00Z |
---- run: fm-ask-freshness.sh inline_code_then_stale.md  (NOW=2026-11-13T12:00Z)
-error: 1 of 2 rows are older than 2h or have no readable checked_at; re-check these before putting them to the captain:
-  line 9: STALE age 11h00m (checked_at 2026-11-13T01:00Z): | b | 2026-11-13T01:00Z |
-line 3: fresh age 30m (checked_at 2026-11-13T11:30Z): | a | 2026-11-13T11:30Z |
-line 9: STALE age 11h00m (checked_at 2026-11-13T01:00Z): | b | 2026-11-13T01:00Z |
-exit=1
-
-line 3: fresh age 8h00m (checked_at 2026-11-13T04:00Z): | resend message | 2026-11-13T04:00Z |
-all 1 rows are within 9h
-(above: --max-age 9h) exit=0
-error: report '/tmp/fmaf.Gl3bxh/nonexistent.md' is not a readable file
-(missing report) exit=2
+lab removed: yes
